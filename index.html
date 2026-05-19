@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LinktreeFlow - Administrador de Enlaces Dinámicos</title>
+  <meta name="description" content="Crea, edita y organiza tus enlaces con este panel administrativo estilo Linktree interactivo en tiempo real con estadísticas de clics y diseños personalizables.">
+  
+  <!-- Google Fonts - Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome 6 CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header principal -->
+    <header class="app-header">
+      <div class="logo-area">
+        <div class="logo-icon">
+          <i class="fa-solid fa-layer-group"></i>
+        </div>
+        <h1>Linktree<span class="gradient-text">Flow</span></h1>
+      </div>
+      
+      <!-- Panel de Estadísticas Rápidas -->
+      <div class="global-stats">
+        <div class="stat-card" id="stat-total-clicks-container">
+          <div class="stat-icon clicks">
+            <i class="fa-solid fa-hand-pointer"></i>
+          </div>
+          <div class="stat-info">
+            <span class="stat-label">Clics Totales</span>
+            <span class="stat-value" id="stat-total-clicks">0</span>
+          </div>
+        </div>
+        <div class="stat-card" id="stat-active-links-container">
+          <div class="stat-icon active-links">
+            <i class="fa-solid fa-link"></i>
+          </div>
+          <div class="stat-info">
+            <span class="stat-label">Enlaces Activos</span>
+            <span class="stat-value" id="stat-active-links">0</span>
+          </div>
+        </div>
+        <div class="stat-card" id="stat-total-links-container">
+          <div class="stat-icon total-links">
+            <i class="fa-solid fa-list"></i>
+          </div>
+          <div class="stat-info">
+            <span class="stat-label">Enlaces Totales</span>
+            <span class="stat-value" id="stat-total-links">0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="btn-preview-mode" class="btn btn-primary btn-icon" title="Ver cómo se ve tu Linktree en pantalla completa">
+          <i class="fa-solid fa-eye"></i>
+          <span>Previsualización en Vivo</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="main-content">
+      
+      <!-- Panel de Administración (Izquierda) -->
+      <section class="admin-panel" aria-label="Panel de Administración">
+        
+        <!-- Pestañas de administración -->
+        <div class="admin-tabs">
+          <button class="tab-button active" id="tab-links" onclick="switchTab('links')">
+            <i class="fa-solid fa-link"></i> Enlaces
+          </button>
+          <button class="tab-button" id="tab-profile" onclick="switchTab('profile')">
+            <i class="fa-solid fa-user-gear"></i> Perfil & Estilo
+          </button>
+        </div>
+
+        <!-- CONTENIDO TAB: ENLACES -->
+        <div class="tab-content active" id="content-links">
+          <!-- Formulario de Enlace -->
+          <div class="glass-card link-editor-card">
+            <h2 id="form-title" class="section-title">
+              <i class="fa-solid fa-circle-plus" id="form-title-icon"></i>
+              <span id="form-title-text">Crear Nuevo Enlace</span>
+            </h2>
+            
+            <form id="link-form" novalidate>
+              <input type="hidden" id="link-id" value="">
+              
+              <div class="form-row">
+                <div class="form-group flex-2">
+                  <label for="link-title">Nombre del Botón *</label>
+                  <input type="text" id="link-title" placeholder="Ej. Sígueme en Instagram" required>
+                  <span class="error-msg" id="error-title">El nombre es requerido.</span>
+                </div>
+                
+                <div class="form-group flex-1">
+                  <label for="link-icon">Ícono</label>
+                  <div class="icon-selector-wrapper">
+                    <select id="link-icon">
+                      <option value="fa-solid fa-link">🔗 Predeterminado (Link)</option>
+                      <option value="fa-brands fa-instagram">📸 Instagram</option>
+                      <option value="fa-brands fa-x-twitter">🐦 Twitter / X</option>
+                      <option value="fa-brands fa-github">💻 GitHub</option>
+                      <option value="fa-brands fa-youtube">🎥 YouTube</option>
+                      <option value="fa-brands fa-linkedin-in">💼 LinkedIn</option>
+                      <option value="fa-brands fa-facebook-f">📘 Facebook</option>
+                      <option value="fa-brands fa-twitch">🎮 Twitch</option>
+                      <option value="fa-brands fa-tiktok">🎵 TikTok</option>
+                      <option value="fa-brands fa-discord">💬 Discord</option>
+                      <option value="fa-brands fa-spotify">🎧 Spotify</option>
+                      <option value="fa-brands fa-whatsapp">📱 WhatsApp</option>
+                      <option value="fa-brands fa-telegram">✈️ Telegram</option>
+                      <option value="fa-brands fa-pinterest-p">📌 Pinterest</option>
+                      <option value="fa-brands fa-snapchat">👻 Snapchat</option>
+                      <option value="fa-brands fa-dribbble">🏀 Dribbble</option>
+                      <option value="fa-brands fa-behance">🎨 Behance</option>
+                      <option value="fa-brands fa-paypal">💳 PayPal</option>
+                      <option value="fa-solid fa-globe">🌐 Sitio Web</option>
+                      <option value="fa-solid fa-envelope">📧 Email</option>
+                      <option value="fa-solid fa-phone">📞 Teléfono</option>
+                      <option value="fa-solid fa-music">🎵 Música</option>
+                      <option value="fa-solid fa-book-open">📖 Blog / Lectura</option>
+                      <option value="fa-solid fa-cart-shopping">🛒 Tienda</option>
+                      <option value="fa-solid fa-heart">❤️ Apoyo / Donación</option>
+                      <option value="fa-solid fa-graduation-cap">🎓 Educación</option>
+                      <option value="fa-solid fa-briefcase">💼 Portafolio</option>
+                      <option value="fa-solid fa-podcast">🎙️ Podcast</option>
+                      <option value="custom">✏️ Personalizado (Escribir...)</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Campo para icono personalizado (inicialmente oculto) -->
+              <div class="form-group hidden" id="custom-icon-group">
+                <label for="link-custom-icon">Ícono Font Awesome (<a href="https://fontawesome.com/icons" target="_blank" rel="noopener">Ver todos</a>)</label>
+                <input type="text" id="link-custom-icon" placeholder='Ej. fa-solid fa-star ó <i class="fa-brands fa-telegram"></i>'>
+                <span class="helper-text">Pega la clase (fa-brands fa-telegram) o el HTML completo del ícono</span>
+              </div>
+
+              <div class="form-group">
+                <label for="link-url">Dirección URL *</label>
+                <input type="url" id="link-url" placeholder="https://ejemplo.com/tu-perfil" required>
+                <span class="error-msg" id="error-url">Ingresa una URL válida (ej. https://ejemplo.com).</span>
+              </div>
+
+              <div class="form-section-divider">Estilo del Botón</div>
+
+              <div class="form-row style-settings">
+                <div class="form-group">
+                  <label for="link-style-type">Tipo de Botón</label>
+                  <select id="link-style-type">
+                    <option value="solid">Sólido</option>
+                    <option value="outline">Contorno</option>
+                    <option value="gradient">Gradiente</option>
+                    <option value="glass">Efecto Cristal (Glassmorphic)</option>
+                  </select>
+                </div>
+
+                <div class="form-group" id="bg-color-group">
+                  <label for="link-bg-color">Color Fondo</label>
+                  <div class="color-picker-wrapper">
+                    <input type="color" id="link-bg-color" value="#6366f1">
+                    <span class="color-val">#6366f1</span>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="link-text-color">Color Texto</label>
+                  <div class="color-picker-wrapper">
+                    <input type="color" id="link-text-color" value="#ffffff">
+                    <span class="color-val">#ffffff</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-row form-footer-actions">
+                <label class="toggle-switch">
+                  <input type="checkbox" id="link-active" checked>
+                  <span class="slider"></span>
+                  <span class="toggle-label">Activar enlace</span>
+                </label>
+                
+                <div class="form-buttons">
+                  <button type="button" id="btn-cancel-edit" class="btn btn-secondary hidden">
+                    <i class="fa-solid fa-xmark"></i> Cancelar
+                  </button>
+                  <button type="submit" id="btn-submit-link" class="btn btn-primary">
+                    <i class="fa-solid fa-plus" id="btn-submit-icon"></i> <span id="btn-submit-text">Agregar Enlace</span>
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <!-- Filtros y Búsqueda -->
+          <div class="filters-toolbar">
+            <div class="search-input-wrapper">
+              <i class="fa-solid fa-magnifying-glass search-icon"></i>
+              <input type="text" id="search-links" placeholder="Buscar enlaces por título o URL...">
+            </div>
+            
+            <div class="filter-options">
+              <button class="filter-btn active" data-filter="all">Todos</button>
+              <button class="filter-btn" data-filter="active">Activos</button>
+              <button class="filter-btn" data-filter="inactive">Inactivos</button>
+            </div>
+          </div>
+
+          <!-- Lista de enlaces del Dashboard -->
+          <div class="links-list-container">
+            <div class="links-list-header">
+              <h3>Tus Enlaces</h3>
+              <span class="helper-text">Usa las flechas para ordenar tus enlaces</span>
+            </div>
+            <div id="dashboard-links-list" class="links-list">
+              <!-- Enlaces dinámicos aquí -->
+              <div class="empty-state">
+                <i class="fa-solid fa-link-slash empty-icon"></i>
+                <p>No tienes enlaces registrados.</p>
+                <p class="empty-subtext">¡Usa el formulario de arriba para agregar tu primer enlace!</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CONTENIDO TAB: PERFIL Y ESTILO -->
+        <div class="tab-content" id="content-profile">
+          <div class="glass-card profile-settings-card">
+            <h2 class="section-title"><i class="fa-solid fa-user-gear"></i> Configuración de Perfil</h2>
+            
+            <form id="profile-form">
+              <div class="form-row profile-header-inputs">
+                <!-- Selector de Avatar -->
+                <div class="form-group avatar-uploader">
+                  <label>Foto de Perfil</label>
+                  <div class="avatar-preview-container" id="avatar-click-area" title="Haz clic para subir una imagen desde tu dispositivo">
+                    <img id="profile-avatar-preview" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="Vista previa avatar">
+                    <div class="avatar-edit-overlay">
+                      <i class="fa-solid fa-camera"></i>
+                    </div>
+                  </div>
+                  <!-- Input oculto para subir archivo local -->
+                  <input type="file" id="profile-avatar-file" accept="image/*" class="hidden">
+                  
+                  <!-- Opciones de fuente de imagen -->
+                  <div class="avatar-source-tabs">
+                    <button type="button" class="avatar-tab active" data-source="file" id="avatar-tab-file">
+                      <i class="fa-solid fa-upload"></i> Subir Archivo
+                    </button>
+                    <button type="button" class="avatar-tab" data-source="url" id="avatar-tab-url">
+                      <i class="fa-solid fa-link"></i> Pegar URL
+                    </button>
+                  </div>
+                  
+                  <div id="avatar-url-group" class="hidden">
+                    <input type="text" id="profile-avatar-url" placeholder="https://ejemplo.com/mi-foto.jpg">
+                    <button type="button" id="btn-apply-avatar-url" class="btn btn-secondary btn-sm">
+                      <i class="fa-solid fa-check"></i> Aplicar
+                    </button>
+                  </div>
+                  <span class="helper-text">Haz clic en la foto o usa las opciones</span>
+                </div>
+
+                <div class="flex-2 flex-column">
+                  <div class="form-group">
+                    <label for="profile-name">Nombre / Usuario</label>
+                    <input type="text" id="profile-name" placeholder="@tu_usuario" value="@flow_digital">
+                  </div>
+                  
+                  <div class="form-group">
+                    <label for="profile-bio">Biografía corta</label>
+                    <textarea id="profile-bio" rows="2" placeholder="Describe lo que haces en pocas palabras...">Desarrollador y Creador de Contenido. ¡Encuentra mis enlaces y recursos aquí abajo! 👇</textarea>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-section-divider">Fondo del Linktree</div>
+              
+              <div class="theme-presets">
+                <label>Plantillas Rápidas</label>
+                <div class="presets-grid">
+                  <button type="button" class="preset-btn" data-theme="gradient-purple" style="background: linear-gradient(135deg, #1e1b4b 0%, #311042 100%);">Oscuro Místico</button>
+                  <button type="button" class="preset-btn" data-theme="gradient-sunset" style="background: linear-gradient(135deg, #fef08a 0%, #f43f5e 100%);">Atardecer</button>
+                  <button type="button" class="preset-btn" data-theme="gradient-ocean" style="background: linear-gradient(135deg, #0f172a 0%, #0369a1 100%);">Océano Oscuro</button>
+                  <button type="button" class="preset-btn" data-theme="solid-dark" style="background: #0f172a;">Gris Minimalista</button>
+                  <button type="button" class="preset-btn" data-theme="solid-light" style="background: #f8fafc; border: 1px solid #cbd5e1; color: #1e293b;">Claro Limpio</button>
+                  <button type="button" class="preset-btn" data-theme="custom" style="background: linear-gradient(135deg, #6366f1, #a855f7);">Personalizado</button>
+                </div>
+              </div>
+
+              <!-- Configuración de Fondo Personalizado -->
+              <div id="custom-theme-settings" class="custom-theme-settings">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="theme-bg-type">Tipo de Fondo</label>
+                    <select id="theme-bg-type">
+                      <option value="solid">Color Sólido</option>
+                      <option value="gradient">Gradiente Personalizado</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group" id="theme-color-1-group">
+                    <label id="theme-color-1-label" for="theme-color-1">Color Principal</label>
+                    <div class="color-picker-wrapper">
+                      <input type="color" id="theme-color-1" value="#6366f1">
+                      <span class="color-val">#6366f1</span>
+                    </div>
+                  </div>
+
+                  <div class="form-group" id="theme-color-2-group">
+                    <label for="theme-color-2">Color Secundario</label>
+                    <div class="color-picker-wrapper">
+                      <input type="color" id="theme-color-2" value="#a855f7">
+                      <span class="color-val">#a855f7</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-section-divider">Seguridad</div>
+              <div class="form-group">
+                <label>Acceso al Panel</label>
+                <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; margin-top: 0.5rem;">
+                  <button type="button" id="btn-change-pin" class="btn btn-secondary">
+                    <i class="fa-solid fa-key"></i> Cambiar PIN de Seguridad
+                  </button>
+                  <span class="helper-text">El PIN protege el acceso a tu configuración y estadísticas.</span>
+                </div>
+              </div>
+
+              <div class="profile-actions">
+                <button type="submit" id="btn-save-profile" class="btn btn-primary">
+                  <i class="fa-solid fa-floppy-disk"></i> Guardar Cambios de Estilo
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Previsualizador en Vivo (Derecha) -->
+      <section class="preview-panel" aria-label="Previsualización de Linktree">
+        <div class="preview-sticky-container">
+          <div class="preview-header-mobile-toggle">
+            <h3>Previsualización en Vivo</h3>
+            <span class="status-badge"><span class="pulse-dot"></span>Online</span>
+          </div>
+          
+          <!-- Teléfono Inteligente Simulado -->
+          <div class="phone-frame">
+            <div class="phone-notch"></div>
+            <div class="phone-speaker"></div>
+            
+            <!-- Contenido de la Pantalla del Celular -->
+            <div class="phone-screen" id="preview-screen">
+              
+              <div class="phone-content-scroll">
+                <!-- Cabecera del Linktree -->
+                <div class="phone-profile-header">
+                  <div class="phone-avatar-container">
+                    <img id="preview-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="Avatar">
+                  </div>
+                  <h3 id="preview-name">@flow_digital</h3>
+                  <p id="preview-bio">Desarrollador y Creador de Contenido. ¡Encuentra mis enlaces y recursos aquí abajo! 👇</p>
+                </div>
+                
+                <!-- Lista de Botones del Linktree -->
+                <div id="preview-links-container" class="phone-links-container">
+                  <!-- Botones dinámicos del linktree -->
+                </div>
+                
+                <!-- Footer marca LinktreeFlow -->
+                <footer class="phone-footer">
+                  <a href="#" onclick="event.preventDefault();" class="brand-link">
+                    <i class="fa-solid fa-layer-group brand-icon"></i>
+                    <span>LinktreeFlow</span>
+                  </a>
+                </footer>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </section>
+      
+    </main>
+  </div>
+
+  <!-- Overlay de Previsualización Fullscreen -->
+  <div id="fullscreen-preview" class="fullscreen-preview hidden">
+    <div class="fullscreen-preview-content" id="fullscreen-preview-screen">
+      <div class="fullscreen-profile-header">
+        <div class="fullscreen-avatar"><img id="fullscreen-avatar" src="" alt="Avatar"></div>
+        <h2 id="fullscreen-name"></h2>
+        <p id="fullscreen-bio"></p>
+      </div>
+      <div id="fullscreen-links" class="fullscreen-links"></div>
+      <footer class="fullscreen-footer">
+        <a href="#" onclick="event.preventDefault();" class="brand-link"><i class="fa-solid fa-layer-group brand-icon"></i><span>LinktreeFlow</span></a>
+      </footer>
+    </div>
+    <button id="btn-edit-mode" class="btn-floating-edit" title="Volver al panel de administración">
+      <i class="fa-solid fa-pen-to-square"></i> Modo Edición
+    </button>
+  </div>
+
+  <!-- Modal de PIN -->
+  <div id="pin-modal" class="confirm-modal-backdrop hidden">
+    <div class="confirm-modal pin-modal-box">
+      <div class="confirm-modal-icon" style="color: var(--primary);">
+        <i class="fa-solid fa-lock"></i>
+      </div>
+      <h3 id="pin-modal-title">Ingresa tu PIN de acceso</h3>
+      <p id="pin-modal-message">Escribe tu clave numérica de 4 dígitos para acceder al modo edición.</p>
+      <div class="pin-input-group">
+        <input type="password" id="pin-digit-1" class="pin-digit" maxlength="1" inputmode="numeric" pattern="[0-9]" autocomplete="off">
+        <input type="password" id="pin-digit-2" class="pin-digit" maxlength="1" inputmode="numeric" pattern="[0-9]" autocomplete="off">
+        <input type="password" id="pin-digit-3" class="pin-digit" maxlength="1" inputmode="numeric" pattern="[0-9]" autocomplete="off">
+        <input type="password" id="pin-digit-4" class="pin-digit" maxlength="1" inputmode="numeric" pattern="[0-9]" autocomplete="off">
+      </div>
+      <span class="error-msg" id="pin-error">PIN incorrecto. Inténtalo de nuevo.</span>
+      <div class="confirm-modal-actions">
+        <button id="pin-modal-cancel" class="btn btn-secondary"><i class="fa-solid fa-xmark"></i> Cancelar</button>
+        <button id="pin-modal-ok" class="btn btn-primary"><i class="fa-solid fa-unlock"></i> Acceder</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Configurar PIN (primera vez) -->
+  <div id="pin-setup-modal" class="confirm-modal-backdrop hidden">
+    <div class="confirm-modal pin-modal-box">
+      <div class="confirm-modal-icon" style="color: var(--accent);">
+        <i class="fa-solid fa-shield-halved"></i>
+      </div>
+      <h3>Configura tu PIN de seguridad</h3>
+      <p>Crea una clave numérica de 4 dígitos para proteger el acceso al panel de administración.</p>
+      <div class="pin-input-group">
+        <input type="password" id="pin-setup-1" class="pin-digit" maxlength="1" inputmode="numeric" pattern="[0-9]" autocomplete="off">
+        <input type="password" id="pin-setup-2" class="pin-digit" maxlength="1" inputmode="numeric" pattern="[0-9]" autocomplete="off">
+        <input type="password" id="pin-setup-3" class="pin-digit" maxlength="1" inputmode="numeric" pattern="[0-9]" autocomplete="off">
+        <input type="password" id="pin-setup-4" class="pin-digit" maxlength="1" inputmode="numeric" pattern="[0-9]" autocomplete="off">
+      </div>
+      <div class="confirm-modal-actions">
+        <button id="pin-setup-ok" class="btn btn-primary"><i class="fa-solid fa-check"></i> Guardar PIN</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Confirmación personalizado -->
+  <div id="confirm-modal" class="confirm-modal-backdrop hidden">
+    <div class="confirm-modal">
+      <div class="confirm-modal-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+      <h3 id="confirm-modal-title">¿Estás seguro?</h3>
+      <p id="confirm-modal-message">Esta acción no se puede deshacer.</p>
+      <div class="confirm-modal-actions">
+        <button id="confirm-modal-cancel" class="btn btn-secondary"><i class="fa-solid fa-xmark"></i> Cancelar</button>
+        <button id="confirm-modal-ok" class="btn btn-danger"><i class="fa-solid fa-check"></i> Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification system -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Main Application Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
